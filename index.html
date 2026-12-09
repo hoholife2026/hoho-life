@@ -108,6 +108,20 @@
     .hero-keywords{font-size:var(--fs-xs);color:var(--warm);font-weight:300;letter-spacing:.22em;opacity:0;margin-bottom:1.1rem;animation:fadeUp 1s var(--ease-silk) .65s forwards}
     .hero-sub{font-size:var(--fs-md);color:var(--warm);font-weight:300;letter-spacing:.05em;max-width:480px;line-height:2;margin-bottom:3rem;opacity:0;animation:fadeUp 1s var(--ease-silk) .7s forwards}
     .hero-actions{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 1s var(--ease-silk) .9s forwards}
+    /* 首頁主打活動（圖片橫幅） */
+    .hero-feature{position:relative;display:block;max-width:540px;width:calc(100% - 2rem);height:220px;margin:2.6rem auto 0;border-radius:1.2rem;overflow:hidden;text-align:left;text-decoration:none;color:#fff;cursor:pointer;box-shadow:0 14px 36px rgba(60,50,40,.16);opacity:0;animation:fadeUp 1s var(--ease-silk) 1.15s forwards;transition:transform .3s var(--ease-gentle),box-shadow .3s}
+    .hero-feature:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(60,50,40,.22)}
+    .hero-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-gentle)}
+    .hero-feature:hover img{transform:scale(1.05)}
+    .hero-feature::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,15,.06) 0%,rgba(25,20,15,.3) 45%,rgba(25,20,15,.78) 100%)}
+    .hero-feature-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem 1.3rem}
+    .hero-feature-tag{align-self:flex-start;font-size:var(--fs-xs);letter-spacing:.18em;color:var(--sand);background:var(--clay);padding:.15rem .75rem;border-radius:2rem;margin-bottom:.5rem}
+    .hero-feature-title{display:block;font-family:'Noto Serif TC',serif;font-size:var(--fs-lg);color:#fff;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+    .hero-feature-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+    .hero-feature-meta{font-size:var(--fs-sm);color:rgba(255,255,255,.92);letter-spacing:.06em;line-height:1.7}
+    .hero-feature-cta{font-size:var(--fs-xs);letter-spacing:.12em;background:var(--sand);color:var(--deep);padding:.4rem 1rem;border-radius:2rem;white-space:nowrap;transition:background .25s}
+    .hero-feature:hover .hero-feature-cta{background:#fff}
+    @media(max-width:600px){.hero-feature{height:210px;margin-top:2rem}}
     .btn-primary{font-size:var(--fs-sm);letter-spacing:.14em;padding:.9rem 2.2rem;background:var(--warm);color:var(--sand);border-radius:3rem;border:none;cursor:pointer;transition:background .3s,transform .2s;display:inline-block}
     .btn-primary:hover{background:var(--deep);transform:translateY(-2px)}
     .btn-ghost{font-size:var(--fs-sm);letter-spacing:.14em;padding:.9rem 2.2rem;background:transparent;color:var(--deep);border-radius:3rem;border:1px solid rgba(60,50,40,.3);cursor:pointer;transition:border-color .3s,transform .2s;display:inline-block}
@@ -531,6 +545,17 @@
     <a href="#events" class="btn-primary">探索近期活動</a>
     <a href="#about" class="btn-ghost">了解好和</a>
   </div>
+  <a href="#events" class="hero-feature" onclick="event.preventDefault();openEvent('eJ')" aria-label="主打活動：台東金崙三天兩夜靜心之旅，點擊查看活動介紹">
+    <img src="images/event-jinlun-hero.jpg" alt="台東金崙 夕陽海邊" loading="eager"/>
+    <span class="hero-feature-text">
+      <span class="hero-feature-tag">主打活動 · 春分班</span>
+      <span class="hero-feature-title">台東・金崙<br>三天兩夜靜心之旅</span>
+      <span class="hero-feature-row">
+        <span class="hero-feature-meta">2027.03.19–21　限8位</span>
+        <span class="hero-feature-cta">活動介紹 &amp; 報名 →</span>
+      </span>
+    </span>
+  </a>
 </section>
 
 <!-- ABOUT -->
@@ -1636,6 +1661,8 @@ function onTurnstileLoad(){
     sitekey: TURNSTILE_SITE_KEY,
     retry: 'never',
     size: 'compact',
+    theme: 'light',                  // 固定淺色，避免手機深色模式時出現黑框
+    appearance: 'interaction-only',  // 平常不顯示，只有驗證需要使用者互動時才會出現
     execution: 'execute',   // 不要一載入頁面就自動開始驗證，等使用者送出表單才開始
     callback: function(token){
       if(_tsResolve){ _tsResolve(token); _tsResolve=null; _tsReject=null; }
