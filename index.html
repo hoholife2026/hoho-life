@@ -439,6 +439,28 @@
     .tm-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--warm);font-size:1.3rem;opacity:.7;transition:opacity .2s}
     .tm-close:hover{opacity:1}
 
+    /* 金崙靜心旅程 */
+    .jl-h{font-family:'Noto Serif TC',serif;font-size:var(--fs-md);font-weight:500;color:var(--deep);margin:1.8rem 0 .8rem}
+    .jl-lead{font-family:'Noto Serif TC',serif;font-size:var(--fs-lg);color:var(--deep);line-height:1.7;margin-bottom:.8rem}
+    .jl-intro p{margin-bottom:.9rem}
+    .jl-intro{margin-bottom:1.2rem}
+    .jl-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:.5rem}
+    .jl-card{background:var(--linen);overflow:hidden;border-radius:2px}
+    .jl-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+    .jl-card div{padding:.9rem 1rem 1.1rem}
+    .jl-card b{display:block;font-family:'Noto Serif TC',serif;font-weight:500;color:var(--deep);margin-bottom:.3rem}
+    .jl-card span{font-size:var(--fs-sm);line-height:1.8;color:var(--warm);display:block}
+    .jl-day{background:var(--linen);padding:1rem 1.1rem;border-top:2px solid var(--clay)}
+    .jl-day b{display:block;font-family:'Noto Serif TC',serif;font-weight:500;color:var(--deep);margin-bottom:.5rem;font-size:var(--fs-base)}
+    .jl-day ul{padding-left:1.1rem;list-style:disc;font-size:var(--fs-sm);line-height:1.9;color:var(--warm)}
+    .jl-day li{margin-bottom:.15rem!important}
+    .jl-place{display:block;margin:1.2rem 0 .5rem}
+    .jl-place img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;display:block}
+    .jl-note{font-size:var(--fs-sm);color:var(--warm);opacity:.8;margin-top:.7rem}
+    .jl-info{background:var(--linen);padding:1.1rem 1.3rem;font-size:var(--fs-base);line-height:2;color:var(--warm)}
+    .jl-info strong{color:var(--deep)}
+    @media(max-width:700px){.jl-grid3,.jl-place{grid-template-columns:1fr}.jl-card{display:grid;grid-template-columns:38% 1fr;align-items:stretch}.jl-card img{height:100%;aspect-ratio:auto;min-height:120px}.jl-card div{align-self:center}}
+
     </style>
 
 <!-- Cloudflare Turnstile -->
@@ -763,6 +785,27 @@
         </div>
       </div>
 
+      <!-- 金崙 三天兩夜靜心之旅（春分班） -->
+      <div class="event-card reveal reveal-delay-4" onclick="openEvent('eJ')">
+        <span class="event-badge limited">春分班 · 限8位</span>
+        <div class="event-visual">
+          <img id="jlCardImg" alt="台東金崙 三天兩夜靜心之旅" loading="lazy" src="images/event-jinlun-hero.jpg"/>
+          <div class="event-visual-overlay"></div>
+        </div>
+        <div class="event-body">
+          <div class="event-meta">
+            <span class="event-meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2027.03.19–03.21</span>
+            <span class="event-meta-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>台東・金崙</span>
+          </div>
+          <h3 class="event-name serif">台東・金崙<br>三天兩夜靜心之旅</h3>
+          <p class="event-desc">在太平洋的聲音裡，把心安靜下來。春分，讓天地回歸平衡；三天，讓自己回到內在。靜心、呼吸、瑜伽與海邊冥想，不論是否有靜心經驗都適合。<br>報名截止：2027/1/31</p>
+          <div class="event-footer">
+            <div class="event-price">NT$15,000<sub>含住宿、餐、交通</sub></div>
+            <button class="btn-event">了解&amp;報名</button>
+          </div>
+        </div>
+      </div>
+
     </div>
     <div class="events-more reveal">
       <a href="#" onclick="openBooking(event)">想了解最新場次與時間？聯繫我們取得第一手資訊 →</a>
@@ -1040,6 +1083,93 @@
   </div>
 </div>
 
+<!-- 金崙靜心旅程 REGISTRATION MODAL -->
+<div class="modal-overlay" id="jinlunRegModal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:580px">
+    <button class="modal-close" onclick="closeJinlunReg()" aria-label="關閉">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div style="padding:2.2rem 3rem 1.5rem;background:var(--linen);border-bottom:1px solid rgba(180,160,130,.2)">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:var(--fs-base);color:var(--warm);letter-spacing:.2em;margin-bottom:.4rem">台東・金崙 · 報名</p>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:var(--fs-xl);font-weight:300;color:var(--deep);line-height:1.4">三天兩夜靜心之旅<br>春分班 2027</h2>
+    </div>
+    <div style="padding:1.8rem 3rem 2.5rem">
+      <div style="background:var(--linen);padding:1rem 1.2rem;margin-bottom:1.5rem;font-size:var(--fs-sm);color:var(--warm);line-height:1.9">
+        <strong style="color:var(--deep);display:block;margin-bottom:.3rem">📅 活動資訊</strong>
+        日期：2027年3月19日（五）–3月21日（日）<br>
+        地點：台東金崙<br>
+        名額：限定 8 位<br>
+        報名截止：2027年1月31日（以已完成繳費為準）<br>
+        <strong style="color:var(--deep);display:block;margin-top:.6rem;margin-bottom:.3rem">💰 活動費用</strong>
+        <strong style="color:var(--deep)">NT$15,000</strong><br>
+        <span style="font-size:var(--fs-xs)">費用包含：三天兩夜住宿、早晚餐、來回交通、課程及保險。</span><br>
+        <strong style="color:var(--deep);display:block;margin-top:.6rem;margin-bottom:.3rem">💳 匯款資訊</strong>
+        帳戶姓名：<strong style="color:var(--deep)">陳懿</strong><br>
+        銀行代號：<strong style="color:var(--deep)">803 聯邦銀行永春分行</strong><br>
+        帳戶號碼：<strong style="color:var(--deep)">079-50-0033741</strong><br>
+        <span style="font-size:var(--fs-xs)">※ 匯款後請填寫下方「匯款帳號後五碼」，完成繳費後報名才算成立。</span>
+      </div>
+      <form id="jinlunForm" onsubmit="submitJinlunReg(event)" novalidate>
+        <input type="text" name="b_website" style="display:none;" tabindex="-1" autocomplete="off">
+        <div style="display:grid;gap:.9rem">
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label">中文姓名 <span class="req">*</span></label>
+              <input type="text" name="name_zh" class="form-input" placeholder="中文姓名" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">性別 <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="gender" value="女" required/> 女</label>
+                <label class="radio-label"><input type="radio" name="gender" value="男"/> 男</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label">手機 <span class="req">*</span></label>
+              <input type="tel" name="phone" class="form-input" placeholder="09XX-XXX-XXX" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span class="req">*</span></label>
+              <input type="email" name="email" class="form-input" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">您的匯款帳號後五碼 <span class="req">*</span></label>
+            <input type="text" name="transfer_code" class="form-input" placeholder="請輸入匯款帳號後五碼" required maxlength="5" inputmode="numeric" pattern="\d{5}"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">飲食習慣</label>
+            <select name="diet" class="form-input">
+              <option value="一般">一般</option>
+              <option value="蛋奶素">蛋奶素</option>
+              <option value="全素">全素</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">你如何得知這個活動？</label>
+            <input type="text" name="source" class="form-input" placeholder="朋友介紹 / Instagram / Facebook…"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">介紹人</label>
+            <input type="text" name="referrer" class="form-input" placeholder="介紹您來的朋友姓名（選填）"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">備注</label>
+            <textarea name="note" class="form-input" rows="2" placeholder="飲食禁忌、身體狀況或其他想讓我們知道的事" style="resize:vertical"></textarea>
+          </div>
+        </div>
+        <div id="jinlunMsg" style="display:none;margin-top:1rem;padding:.8rem;font-size:var(--fs-sm);border-radius:2px;text-align:center"></div>
+        <button type="submit" class="form-submit" style="margin-top:1.2rem">送出報名</button>
+        <p style="text-align:center;font-size:var(--fs-xs);color:var(--warm);opacity:.45;margin-top:.8rem;line-height:1.8">
+          報名洽詢：0938-134511　蘇怡芬　onenesscity100@gmail.com
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- EVENT DETAIL MODAL -->
 <div class="modal-overlay" id="eventModal" role="dialog" aria-modal="true">
   <div class="modal" id="eventModalInner">
@@ -1174,6 +1304,11 @@
         <div class="booking-card" style="cursor:pointer" onclick="closeBooking();openEvent('e3')">
           <div class="booking-icon" style="background:var(--clay)"><span style="color:var(--sand);font-size:1.1rem">✦</span></div>
           <div><p class="booking-label">課程報名</p><p class="booking-value">解惑教練培訓 — 報名表</p></div>
+          <span class="booking-arrow"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+        <div class="booking-card" style="cursor:pointer" onclick="closeBooking();openEvent('eJ')">
+          <div class="booking-icon" style="background:var(--clay)"><span style="color:var(--sand);font-size:1.1rem">〰</span></div>
+          <div><p class="booking-label">課程報名</p><p class="booking-value">金崙靜心之旅 — 報名表</p></div>
           <span class="booking-arrow"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         <div class="booking-card" style="cursor:pointer" onclick="closeBooking();openEvent('e1')">
@@ -1403,6 +1538,7 @@
         <li><a href="#events" onclick="setTimeout(()=>openEvent('eA'),300)">合一覺醒課程</a></li>
         <li><a href="#events" onclick="setTimeout(()=>openEvent('e3'),300)">解惑諮詢教練培訓</a></li>
         <li><a href="#events" onclick="setTimeout(()=>openEvent('e5'),300)">聖火靈氣執行師培訓</a></li>
+        <li><a href="#events" onclick="setTimeout(()=>openEvent('eJ'),300)">金崙靜心之旅</a></li>
         <li><a href="#products">能量商品</a></li>
       </ul>
     </div>
@@ -1781,10 +1917,104 @@ function submitReikiTrainingReg(e){
 }
 
 // ══════════════════════════════════════════════════════════════════
+//  台東金崙 三天兩夜靜心之旅 報名
+// ══════════════════════════════════════════════════════════════════
+function openJinlunReg(){
+  document.getElementById('jinlunMsg').style.display='none';
+  document.getElementById('jinlunForm').reset();
+  document.getElementById('jinlunRegModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeJinlunReg(){
+  document.getElementById('jinlunRegModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('jinlunRegModal').addEventListener('click',e=>{if(e.target===document.getElementById('jinlunRegModal'))closeJinlunReg();});
+function submitJinlunReg(e){
+  e.preventDefault();
+  const f=e.target;
+  const name_zh=f.name_zh.value.trim();
+  const phone=normDigits(f.phone.value);
+  const email=f.email.value.trim();
+  const gEl=f.querySelector('input[name="gender"]:checked');
+  const transfer=normDigits(f.transfer_code.value);
+  if(!name_zh||!phone||!email||!gEl||!transfer){
+    showErr('jinlunMsg','請填寫所有必填欄位（標示 * 者）'); return;
+  }
+  if(!/^09\d{8}$/.test(phone)){
+    showErr('jinlunMsg','手機格式錯誤，請用半形數字（切換為英文輸入法）輸入台灣手機號碼，例如 0912345678'); return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showErr('jinlunMsg','Email 格式不正確'); return;
+  }
+  if(!/^\d{5}$/.test(transfer)){
+    showErr('jinlunMsg','匯款帳號後五碼請用半形數字（切換為英文輸入法）輸入 5 個數字'); return;
+  }
+  const batch='春分班（2027/3/19–21）';
+  sendToSheet({
+    b_website: f.b_website.value,
+    活動名稱: '台東金崙 三天兩夜靜心之旅 '+batch,
+    中文姓名: name_zh,
+    英文姓名: '—',
+    手機: phone,
+    Email: email,
+    性別: gEl.value,
+    介紹人: f.referrer.value.trim()||'—',
+    課程班別: batch,
+    匯款後五碼: transfer,
+    飲食習慣: f.diet.value,
+    得知管道: f.source.value.trim()||'—',
+    方便時間點: '—',
+    是否偕同親友: '—',
+    親友資料: '—',
+    欲進行形式: '—',
+    備註: f.note.value.trim()||'—'
+  }, 'jinlunMsg', ()=>{ document.getElementById('jinlunForm').reset(); });
+}
+
+// ══════════════════════════════════════════════════════════════════
 //  4. 光的課程 報名（通用活動 modal）
 // ══════════════════════════════════════════════════════════════════
 // ─── EVENT DATA ───────────────────────────────────────────────
+const JL_IMG = {"hero": "images/event-jinlun-hero.jpg", "stones": "images/event-jinlun-stones.jpg", "waves": "images/event-jinlun-waves.jpg", "walk": "images/event-jinlun-walk.jpg", "place": "images/event-jinlun-place.jpg"};
+
 const EVENTS = {
+  eJ:{
+    img:JL_IMG.hero,
+    glyph:'〰', badge:'2027 春分班 · 03.19–03.21', title:'台東・金崙｜三天兩夜靜心之旅', subtitle:'在太平洋的聲音裡，把心安靜下來',
+    info:{'活動日期':'2027年3月19日–3月21日','活動地點':'台東金崙','活動費用':'NT$15,000','名額限定':'8位','報名截止':'2027年1月31日'},
+    isJinlun: true,
+    body:`<div class="jl-intro">
+<p class="jl-lead">春分，讓天地回歸平衡；<br>三天，讓自己回到內在。</p>
+<p>離開城市的忙碌，來到山海之間。<br>山在身後，海在眼前，少了喧囂，只剩下風聲、浪聲，和自己的呼吸。</p>
+<p>透過靜心、呼吸、瑜伽與海邊冥想，慢下腳步，放下日常的紛擾，不為追趕風景，只為好好感受自己。在春分時節，讓身心沉澱，重新找回內在的平靜與明亮。</p>
+</div>
+<div class="jl-place">
+  <img src="${JL_IMG.place}" alt="台東金崙，山與海之間" loading="lazy"/>
+</div>
+
+<h3 class="jl-h">三天，與自己好好相遇</h3>
+<div class="jl-grid3">
+  <div class="jl-card"><img src="${JL_IMG.stones}" alt="DAY 1 抵達・放下" loading="lazy"/><div><b>DAY 1｜抵達・放下</b><span>午後抵達金崙，享用下午茶，海邊瑪尼堆祝福、踏浪，入住晚餐，夜晚泡進鹹水溫泉，讓身心慢慢安定。</span></div></div>
+  <div class="jl-card"><img src="${JL_IMG.waves}" alt="DAY 2 靜默・深入" loading="lazy"/><div><b>DAY 2｜靜默・深入</b><span>日出、拜日式、動態靜心，自我觀照；午後海邊亂語靜心、亢達里尼靜心，在海浪與靜默中深入感受自己，夜晚再以溫泉，溫柔地放鬆身心。</span></div></div>
+  <div class="jl-card"><img src="${JL_IMG.walk}" alt="DAY 3 賦歸・亮起來" loading="lazy"/><div><b>DAY 3｜賦歸・亮起來</b><span>迎接春分日出，晨間靜心、早餐，帶著三天的沉澱與新的能量，午後返程。</span></div></div>
+</div>
+
+<h3 class="jl-h">這趟旅程，適合想給自己一段空白的你</h3>
+<p>不論是否有靜心經驗，都可以在這片山海裡，重新找回自己的節奏。</p>
+
+<h3 class="jl-h">活動資訊</h3>
+<div class="jl-info">
+  <strong>活動日期</strong>｜2027年3月19日－3月21日<br>
+  <strong>活動地點</strong>｜台東金崙<br>
+  <strong>活動費用</strong>｜NT$15,000<br>
+  <span style="font-size:var(--fs-sm)">費用包含：三天兩夜住宿、早晚餐、來回交通、課程及保險。</span><br>
+  <strong>名額限定</strong>｜8位<br>
+  <strong>報名截止</strong>｜2027年1月31日（報名以已完成繳費為準）
+</div>
+<p class="jl-lead" style="margin-top:1.6rem">給自己3天，亮起來！</p>
+<p>在春分的山海之間，讓天地回歸平衡，也讓自己重新發光。</p>`
+  },
   e1:{
     img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80',
     glyph:'✧', badge:'系列課程 · 全年', title:'光的課程 2027', subtitle:'每週二 19:00–21:30',
@@ -2054,6 +2284,10 @@ function openEvent(id){
     regBtn=`<button class="btn-reg-primary" onclick="closeEventModal();openJiehuReg()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/></svg> 線上報名
     </button>`;
+  } else if(e.isJinlun){
+    regBtn=`<button class="btn-reg-primary" onclick="closeEventModal();openJinlunReg()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/></svg> 線上報名
+    </button>`;
   } else if(e.isReikiTraining){
     regBtn=`<button class="btn-reg-primary" onclick="closeEventModal();openReikiTrainingReg()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/></svg> 線上報名
@@ -2102,6 +2336,7 @@ document.addEventListener('keydown',e=>{
     document.getElementById('onenessRegModal').classList.remove('open');
     document.getElementById('jiehuRegModal').classList.remove('open');
     document.getElementById('reikiTrainingRegModal').classList.remove('open');
+    document.getElementById('jinlunRegModal').classList.remove('open');
     document.body.style.overflow='';
   }
 });
