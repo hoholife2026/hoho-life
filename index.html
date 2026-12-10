@@ -108,20 +108,6 @@
     .hero-keywords{font-size:var(--fs-xs);color:var(--warm);font-weight:300;letter-spacing:.22em;opacity:0;margin-bottom:1.1rem;animation:fadeUp 1s var(--ease-silk) .65s forwards}
     .hero-sub{font-size:var(--fs-md);color:var(--warm);font-weight:300;letter-spacing:.05em;max-width:480px;line-height:2;margin-bottom:3rem;opacity:0;animation:fadeUp 1s var(--ease-silk) .7s forwards}
     .hero-actions{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 1s var(--ease-silk) .9s forwards}
-    /* 首頁主打活動（圖片橫幅） */
-    .hero-feature{position:relative;display:block;max-width:540px;width:calc(100% - 2rem);height:220px;margin:2.6rem auto 0;border-radius:1.2rem;overflow:hidden;text-align:left;text-decoration:none;color:#fff;cursor:pointer;box-shadow:0 14px 36px rgba(60,50,40,.16);opacity:0;animation:fadeUp 1s var(--ease-silk) 1.15s forwards;transition:transform .3s var(--ease-gentle),box-shadow .3s}
-    .hero-feature:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(60,50,40,.22)}
-    .hero-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-gentle)}
-    .hero-feature:hover img{transform:scale(1.05)}
-    .hero-feature::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,20,15,.06) 0%,rgba(25,20,15,.3) 45%,rgba(25,20,15,.78) 100%)}
-    .hero-feature-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem 1.3rem}
-    .hero-feature-tag{align-self:flex-start;font-size:var(--fs-xs);letter-spacing:.18em;color:var(--sand);background:var(--clay);padding:.15rem .75rem;border-radius:2rem;margin-bottom:.5rem}
-    .hero-feature-title{display:block;font-family:'Noto Serif TC',serif;font-size:var(--fs-lg);color:#fff;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-    .hero-feature-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
-    .hero-feature-meta{font-size:var(--fs-sm);color:rgba(255,255,255,.92);letter-spacing:.06em;line-height:1.7}
-    .hero-feature-cta{font-size:var(--fs-xs);letter-spacing:.12em;background:var(--sand);color:var(--deep);padding:.4rem 1rem;border-radius:2rem;white-space:nowrap;transition:background .25s}
-    .hero-feature:hover .hero-feature-cta{background:#fff}
-    @media(max-width:600px){.hero-feature{height:210px;margin-top:2rem}}
     .btn-primary{font-size:var(--fs-sm);letter-spacing:.14em;padding:.9rem 2.2rem;background:var(--warm);color:var(--sand);border-radius:3rem;border:none;cursor:pointer;transition:background .3s,transform .2s;display:inline-block}
     .btn-primary:hover{background:var(--deep);transform:translateY(-2px)}
     .btn-ghost{font-size:var(--fs-sm);letter-spacing:.14em;padding:.9rem 2.2rem;background:transparent;color:var(--deep);border-radius:3rem;border:1px solid rgba(60,50,40,.3);cursor:pointer;transition:border-color .3s,transform .2s;display:inline-block}
@@ -207,6 +193,8 @@
     .event-badge.limited{background:var(--warm);color:var(--sand)}
     .event-badge.ongoing{background:var(--moss);color:var(--sand)}
     .event-badge.season{background:var(--clay);color:var(--sand)}
+    .event-badge.full{background:#8c8279;color:#fff}
+    .btn-reg-disabled{font-size:var(--fs-sm);letter-spacing:.1em;padding:.75rem 1.8rem;background:#b9b0a6;color:#fff;border-radius:2rem;border:none;cursor:not-allowed;display:inline-flex;align-items:center;gap:.5rem}
     .event-visual{height:160px;position:relative;overflow:hidden}
     .event-visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-gentle)}
     .event-card:hover .event-visual img{transform:scale(1.06)}
@@ -456,6 +444,7 @@
     /* 金崙靜心旅程 */
     .jl-h{font-family:'Noto Serif TC',serif;font-size:var(--fs-md);font-weight:500;color:var(--deep);margin:1.8rem 0 .8rem}
     .jl-lead{font-family:'Noto Serif TC',serif;font-size:var(--fs-lg);color:var(--deep);line-height:1.7;margin-bottom:.8rem}
+    .jl-full-note{background:#efe7dd;border-left:3px solid var(--clay);color:var(--deep);padding:.8rem 1rem;margin-bottom:1.2rem;font-size:var(--fs-base)}
     .jl-intro p{margin-bottom:.9rem}
     .jl-intro{margin-bottom:1.2rem}
     .jl-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:.5rem}
@@ -545,17 +534,6 @@
     <a href="#events" class="btn-primary">探索近期活動</a>
     <a href="#about" class="btn-ghost">了解好和</a>
   </div>
-  <a href="#events" class="hero-feature" onclick="event.preventDefault();openEvent('eJ')" aria-label="主打活動：台東金崙三天兩夜靜心之旅，點擊查看活動介紹">
-    <img src="images/event-jinlun-hero.jpg" alt="台東金崙 夕陽海邊" loading="eager"/>
-    <span class="hero-feature-text">
-      <span class="hero-feature-tag">主打活動 · 春分班</span>
-      <span class="hero-feature-title">台東・金崙<br>三天兩夜靜心之旅</span>
-      <span class="hero-feature-row">
-        <span class="hero-feature-meta">2027.03.19–21　限8位</span>
-        <span class="hero-feature-cta">活動介紹 &amp; 報名 →</span>
-      </span>
-    </span>
-  </a>
 </section>
 
 <!-- ABOUT -->
@@ -812,7 +790,7 @@
 
       <!-- 金崙 三天兩夜靜心之旅（春分班） -->
       <div class="event-card reveal reveal-delay-4" onclick="openEvent('eJ')">
-        <span class="event-badge limited">春分班 · 限8位</span>
+        <span class="event-badge full">春分班 · 已額滿</span>
         <div class="event-visual">
           <img id="jlCardImg" alt="台東金崙 三天兩夜靜心之旅" loading="lazy" src="images/event-jinlun-hero.jpg"/>
           <div class="event-visual-overlay"></div>
@@ -823,10 +801,10 @@
             <span class="event-meta-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>台東・金崙</span>
           </div>
           <h3 class="event-name serif">台東・金崙<br>三天兩夜靜心之旅</h3>
-          <p class="event-desc">在太平洋的聲音裡，把心安靜下來。春分，讓天地回歸平衡；三天，讓自己回到內在。靜心、呼吸、瑜伽與海邊冥想，不論是否有靜心經驗都適合。<br>報名截止：2027/1/31</p>
+          <p class="event-desc">在太平洋的聲音裡，把心安靜下來。春分，讓天地回歸平衡；三天，讓自己回到內在。靜心、呼吸、瑜伽與海邊冥想，不論是否有靜心經驗都適合。<br><strong>本梯次報名已額滿，感謝大家的支持。</strong></p>
           <div class="event-footer">
-            <div class="event-price">NT$15,000<sub>含住宿、餐、交通</sub></div>
-            <button class="btn-event">了解&amp;報名</button>
+            <div class="event-price">已額滿<sub>NT$15,000</sub></div>
+            <button class="btn-event">了解詳情</button>
           </div>
         </div>
       </div>
@@ -1333,7 +1311,7 @@
         </div>
         <div class="booking-card" style="cursor:pointer" onclick="closeBooking();openEvent('eJ')">
           <div class="booking-icon" style="background:var(--clay)"><span style="color:var(--sand);font-size:1.1rem">〰</span></div>
-          <div><p class="booking-label">課程報名</p><p class="booking-value">金崙靜心之旅 — 報名表</p></div>
+          <div><p class="booking-label">課程報名</p><p class="booking-value">金崙靜心之旅 — 已額滿</p></div>
           <span class="booking-arrow"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         <div class="booking-card" style="cursor:pointer" onclick="closeBooking();openEvent('e1')">
@@ -1947,6 +1925,7 @@ function submitReikiTrainingReg(e){
 //  台東金崙 三天兩夜靜心之旅 報名
 // ══════════════════════════════════════════════════════════════════
 function openJinlunReg(){
+  if(JL_FULL){ openEvent('eJ'); return; }
   document.getElementById('jinlunMsg').style.display='none';
   document.getElementById('jinlunForm').reset();
   document.getElementById('jinlunRegModal').classList.add('open');
@@ -1959,6 +1938,7 @@ function closeJinlunReg(){
 document.getElementById('jinlunRegModal').addEventListener('click',e=>{if(e.target===document.getElementById('jinlunRegModal'))closeJinlunReg();});
 function submitJinlunReg(e){
   e.preventDefault();
+  if(JL_FULL){ showErr('jinlunMsg','本梯次報名已額滿，感謝您的支持。'); return; }
   const f=e.target;
   const name_zh=f.name_zh.value.trim();
   const phone=normDigits(f.phone.value);
@@ -2003,15 +1983,18 @@ function submitJinlunReg(e){
 //  4. 光的課程 報名（通用活動 modal）
 // ══════════════════════════════════════════════════════════════════
 // ─── EVENT DATA ───────────────────────────────────────────────
+// 金崙靜心旅程是否已額滿（true＝關閉報名）
+const JL_FULL = true;
 const JL_IMG = {"hero": "images/event-jinlun-hero.jpg", "stones": "images/event-jinlun-stones.jpg", "waves": "images/event-jinlun-waves.jpg", "walk": "images/event-jinlun-walk.jpg", "place": "images/event-jinlun-place.jpg"};
 
 const EVENTS = {
   eJ:{
     img:JL_IMG.hero,
-    glyph:'〰', badge:'2027 春分班 · 03.19–03.21', title:'台東・金崙｜三天兩夜靜心之旅', subtitle:'在太平洋的聲音裡，把心安靜下來',
-    info:{'活動日期':'2027年3月19日–3月21日','活動地點':'台東金崙','活動費用':'NT$15,000','名額限定':'8位','報名截止':'2027年1月31日'},
+    glyph:'〰', badge:'2027 春分班 · 已額滿', title:'台東・金崙｜三天兩夜靜心之旅', subtitle:'在太平洋的聲音裡，把心安靜下來',
+    info:{'活動日期':'2027年3月19日–3月21日','活動地點':'台東金崙','活動費用':'NT$15,000','名額限定':'8位（已額滿）','報名截止':'2027年1月31日'},
     isJinlun: true,
-    body:`<div class="jl-intro">
+    body:`<div class="jl-full-note">本梯次報名已額滿，感謝大家的熱情支持。</div>
+<div class="jl-intro">
 <p class="jl-lead">春分，讓天地回歸平衡；<br>三天，讓自己回到內在。</p>
 <p>離開城市的忙碌，來到山海之間。<br>山在身後，海在眼前，少了喧囂，只剩下風聲、浪聲，和自己的呼吸。</p>
 <p>透過靜心、呼吸、瑜伽與海邊冥想，慢下腳步，放下日常的紛擾，不為追趕風景，只為好好感受自己。在春分時節，讓身心沉澱，重新找回內在的平靜與明亮。</p>
@@ -2311,6 +2294,8 @@ function openEvent(id){
     regBtn=`<button class="btn-reg-primary" onclick="closeEventModal();openJiehuReg()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/></svg> 線上報名
     </button>`;
+  } else if(e.isJinlun && JL_FULL){
+    regBtn=`<button class="btn-reg-disabled" disabled aria-disabled="true">本梯次已額滿</button>`;
   } else if(e.isJinlun){
     regBtn=`<button class="btn-reg-primary" onclick="closeEventModal();openJinlunReg()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/></svg> 線上報名
